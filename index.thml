@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth"> <head> 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Benzjames - High Performance Luxury</title> 
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Font-Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/ 
+all.min.css">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2? 
+family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@400;700;900&family =Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet"> 
+<script> tailwind.config = { 
+theme: { extend: { 
+fontFamily: {
+sport: ['Oswald', 'sans-serif'], armani: ['Montserrat', 'sans-serif'], serif: ['Playfair Display', 'serif'], 
+} } 
+} } 
+</script> 
+<style> :root { 
+--subtitle-size: 12px; --title-size: 72px; --desc-size: 14px; 
+} 
+/* 50% scale reduction on iPhone/mobile screens for Page First text elements */ #el-firstSubtitle { font-size: var(--subtitle-size); }
+#el-firstTitle { font-size: var(--title-size); }
+#el-firstDesc { font-size: var(--desc-size); } 
+@media (max-width: 767px) { #el-firstSubtitle { 
+font-size: calc(var(--subtitle-size) * 0.5) !important; 
+line-height: 1.2 !important; } 
+#el-firstTitle {
+font-size: calc(var(--title-size) * 0.5) !important; 
+line-height: 1.0 !important; } 
+#el-firstDesc {
+font-size: calc(var(--desc-size) * 0.5) !important; line-height: 1.4 !important; 
+} } 
+@keyframes laser-sweep-1 {
+0% { transform: translate(-150%, -150%) rotate(45deg); opacity: 0; } 15% { opacity: 0.8; }
+85% { opacity: 0.8; }
+100% { transform: translate(150%, 150%) rotate(45deg); opacity: 0; } 
+}
+@keyframes laser-sweep-2 { 
+0% { transform: translate(150%, -150%) rotate(-45deg); opacity: 0; } 15% { opacity: 0.8; }
+85% { opacity: 0.8; }
+100% { transform: translate(-150%, 150%) rotate(-45deg); opacity: 0; } 
+} .laser-line-1 { 
+animation: laser-sweep-1 5s cubic-bezier(0.4, 0, 0.2, 1) infinite; } 
+.laser-line-2 {
+animation: laser-sweep-2 5s cubic-bezier(0.4, 0, 0.2, 1) infinite; animation-delay: 2.5s; 
+}
+/* Premium Custom Scrollbars */ ::-webkit-scrollbar { 
+width: 5px; 
+height: 5px; } 
+::-webkit-scrollbar-track { background: #0f0f0f; 
+} ::-webkit-scrollbar-thumb { 
+background: #333; 
+border-radius: 4px; } 
+::-webkit-scrollbar-thumb:hover { background: #d4af37; 
+}
+/* Master Mode Editable Highlights */ .editable-active { 
+position: relative;
+cursor: pointer;
+outline: 1px dashed #d4af37 !important; outline-offset: 4px;
+transition: all 0.2s ease-in-out; 
+} .editable-active:hover { 
+background-color: rgba(212, 175, 55, 0.15) !important; 
+} .editable-active::after { 
+content: "✎ DESIGN & EDIT"; position: absolute;
+top: -18px;
+right: 0; 
+background: #d4af37;
+color: #000;
+font-size: 8px;
+font-weight: bold;
+font-family: 'Oswald', sans-serif; padding: 1px 4px; border-radius: 2px; pointer-events: none; 
+z-index: 50; 
+white-space: nowrap; } 
+</style> </head> 
+<body class="font-armani bg-[#0b0b0b] text-neutral-100 select-none overflow-x-hidden min-h- screen flex flex-col justify-between"> 
+<!-- Toast Notifications Container --> 
+<div id="toast-container" class="fixed top-6 right-6 z-50 flex flex-col gap-3 pointer-events- none"></div> 
+<!-- Intro Screen: Hover anywhere to enter with sound effect --> 
+<div id="intro-screen" onmouseenter="handleIntroHover()" onclick="handleIntroTouch()" class="fixed inset-0 bg-black z-50 flex flex-col justify-between items-center py-16 px-6 transition- all duration-1000 ease-in-out cursor-pointer group"> 
+<!-- Laser sweep lines -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none"> 
+<div class="laser-line-1 absolute top-1/2 left-1/2 w-[200%] h-[2px] bg-gradient-to-r from- transparent via-white to-transparent shadow-[0_0_15px_#fff]"></div> 
+<div class="laser-line-2 absolute top-1/2 left-1/2 w-[200%] h-[2px] bg-gradient-to-r from- transparent via-white to-transparent shadow-[0_0_15px_#fff]"></div> 
+</div> 
+<!-- Top branding text (Editable by Master) -->
+<div class="text-white text-xs tracking-[0.4em] uppercase font-light opacity-60 relative z-10"> 
+<span class="editable-text" data-key="introLimitTag">Série Limitée &bull; 1000 Pièces</span> 
+</div> 
+<!-- Center wide-flat Title (Editable by Master) -->
+<div class="relative text-center flex flex-col items-center z-10 max-w-4xl"> 
+<h1 class="text-7xl md:text-[11rem] font-sport font-black tracking-tighter text-white uppercase italic scale-y-75 leading-none drop-shadow-[0_0_20px_rgba(255,255,255,0.3)] select- none transition-transform duration-500 group-hover:scale-105"> 
+<span class="editable-text" data-key="introTitle">Benzjames</span> </h1> 
+<p class="text-xs md:text-sm tracking-[0.6em] text-neutral-400 uppercase mt-8"> <span class="editable-text" data-key="introSubtitle">Automotive & Fashion 
+Innovation</span> </p> 
+</div> 
+<!-- Touch/Hover visual prompt -->
+<div class="flex flex-col items-center space-y-4 z-10"> 
+<div class="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center relative overflow-hidden transition-all duration-500 group-hover:border-white group-hover:scale- 110"> 
+<div class="absolute inset-0 bg-white/10 scale-y-0 origin-bottom transition-transform duration-700 group-hover:scale-y-100"></div> 
+<i class="fa-solid fa-angles-down text-white text-sm animate-bounce"></i> </div> 
+<span class="text-[9px] tracking-[0.5em] text-white/50 uppercase group-hover:text-white transition-colors duration-300"> 
+Glissez votre curseur pour entrer </span> 
+<span class="md:hidden text-[8px] tracking-[0.3em] text-neutral-500 uppercase"> (Ou touchez l'écran sur mobile) 
+</span> </div> 
+</div>
+<div id="app-container" class="hidden min-h-screen flex flex-col justify-between"> 
+<!-- Global Header with Armani Aesthetic --> 
+<header class="sticky top-0 z-40 bg-black/90 backdrop-blur-md border-b border-neutral-900 px-6 py-4 flex justify-between items-center transition-all duration-300"> 
+<!-- Brand Logo -->
+<div class="cursor-pointer flex flex-col animate-pulse" onclick="navigate('first')"> 
+<span class="font-sport font-black italic text-2xl tracking-tighter uppercase scale-y-90 inline-block text-white">Benzjames</span> 
+<span class="text-[9px] tracking-widest text-neutral-500 block uppercase font- light">Milan / Paris / London</span> 
+</div> 
+<!-- Header Navigation tabs --> 
+<nav class="hidden md:flex space-x-12 text-xs tracking-[0.3em] uppercase font-medium text-neutral-400"> 
+<button onclick="navigate('first')" class="nav-tab hover:text-white transition-colors duration-200 py-2 border-b-2 border-transparent" id="nav-first">First</button> 
+<button onclick="navigate('showroom')" class="nav-tab hover:text-white transition-colors duration-200 py-2 border-b-2 border-transparent" id="nav-showroom">Show room</button> 
+<button onclick="navigate('tchat')" class="nav-tab hover:text-white transition-colors duration-200 py-2 border-b-2 border-transparent" id="nav-tchat">Tchat passion</button> 
+<button onclick="navigate('market')" class="nav-tab hover:text-white transition-colors duration-200 py-2 border-b-2 border-transparent" id="nav-market">Cotes marché</button> 
+</nav>
+<!-- Master Account Icon Selector --> 
+<div class="flex items-center space-x-6">
+<button id="admin-indicator" onclick="openAdminModal()" class="relative group flex 
+items-center space-x-2 p-2 rounded-full hover:bg-neutral-900 transition-colors duration-200" title="Accès Abonné / Master"> 
+<span class="w-2.5 h-2.5 rounded-full bg-neutral-600 group-hover:bg-amber-400 transition-colors duration-300" id="admin-dot"></span> 
+<i class="fa-regular fa-user text-neutral-400 group-hover:text-white text-sm"></i> 
+<span id="master-indicator-label" class="hidden text-[9px] text-amber-400 font-sport tracking-widest uppercase">Master Actif</span> 
+</button> </div> 
+</header> 
+<!-- Mobile Sub-Menu navigation tabs (clean header for responsive layouts) --> 
+<div class="md:hidden sticky top-[65px] z-30 bg-black/95 backdrop-blur-md border-b border- neutral-900 flex justify-around py-3 text-[10px] tracking-[0.2em] uppercase font-bold text-neutral- 400"> 
+<button onclick="navigate('first')" class="mobile-nav-tab py-1 px-3 border-b-2 border- transparent" id="m-nav-first">First</button> 
+<button onclick="navigate('showroom')" class="mobile-nav-tab py-1 px-3 border-b-2 border-transparent" id="m-nav-showroom">Showroom</button> 
+<button onclick="navigate('tchat')" class="mobile-nav-tab py-1 px-3 border-b-2 border- transparent" id="m-nav-tchat">Tchat</button> 
+<button onclick="navigate('market')" class="mobile-nav-tab py-1 px-3 border-b-2 border- transparent" id="m-nav-market">Marché</button> 
+</div> 
+<!-- PAGE 1: FIRST (Grand Écran Vidéo Pleine Page) --> 
+<main id="page-first" class="page-section relative flex-1 min-h-[calc(100vh-130px)] flex flex- col justify-end items-end p-8 md:p-16 overflow-hidden"> 
+<!-- Fullscreen Video/Media Container -->
+<div class="absolute inset-0 w-full h-full overflow-hidden z-0" id="first-media-viewport"> 
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent z-10 pointer-events-none"></div> 
+<div class="absolute inset-0 bg-gradient-to-l from-black/60 via-transparent to-transparent z-10 pointer-events-none"></div> 
+<!-- Main Fullscreen Background Video with Sound capabilities --> 
+<video id="first-bg-video" class="w-full h-full object-cover transition-opacity duration- 1000" autoplay loop playsinline onerror="handleFirstVideoError(this)"> 
+<source src="https://assets.mixkit.co/videos/preview/mixkit-sports-car-driving-on-a- road-at-sunset-40286-large.mp4" type="video/mp4"> 
+</video>
+<!-- Fallback background image if uploaded file is image type -->
+<img id="first-bg-img" class="w-full h-full object-cover transition-opacity duration-1000 
+hidden" src="" alt="First Page Background"> </div> 
+<!-- Audio floating controller for First Page --> 
+<button id="first-audio-controller" onclick="toggleFirstAudio()" class="absolute bottom-8 left-8 z-30 flex items-center space-x-2 bg-black/80 backdrop-blur-md border border-neutral-800 
+hover:border-amber-400 px-4 py-2.5 rounded-sm text-neutral-300 hover:text-white transition-all text-[9px] tracking-widest font-sport uppercase"> 
+<span class="flex h-1.5 w-1.5 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 
+opacity-75"></span>
+<span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-amber-500" id="audio- 
+wave-dot"></span> </span> 
+<i class="fa-solid fa-volume-xmark" id="audio-btn-icon"></i> 
+<span id="audio-btn-text">Son désactivé (Moteur coupé)</span> </button> 
+<!-- Direct Master Video/Image Uploader (Visible only when Master is active) --> 
+<div id="first-direct-uploader-container" class="hidden absolute top-8 left-8 z-30 max-w-sm bg-black/80 backdrop-blur-md border border-amber-400/50 p-4 rounded-sm shadow-2xl"> 
+<span class="block text-[10px] uppercase tracking-widest text-amber-400 font-sport font- black mb-2"> 
+<i class="fa-solid fa-cloud-arrow-up mr-2"></i>Changer la Vidéo First (Local) </span> 
+<input type="file" id="direct-video-uploader" accept="video/*, image/*" onchange="directFirstPageUpload(event)" class="block w-full text-xs text-neutral-400 file:mr-4 file:py-1.5 file:px-3 file:rounded-sm file:border-0 file:text-[10px] file:font-bold file:bg-amber-400 file:text-black hover:file:bg-white transition-colors cursor-pointer"> 
+<p class="text-[8px] text-neutral-400 mt-2">Choisissez n'importe quel fichier vidéo (.mp4) ou photo de votre iPhone/Mac.</p> 
+</div> 
+<!-- Hero Brand Content (Directly Clickable and Styleable in Master Mode) - Adjusted to bottom-right --> 
+<div class="relative z-20 max-w-2xl text-right flex flex-col items-end mb-12 mr-2 md:mr- 6"> 
+<span class="block mb-3 uppercase tracking-[0.5em] font-bold" id="style-subtitle- wrapper"> 
+<span class="editable-text" data-key="firstSubtitle" id="el-firstSubtitle">Maison de Spéculation Athlétique</span> 
+</span>
+<h2 class="italic uppercase tracking-tighter mb-4 leading-tight" id="style-title-wrapper"> 
+<span class="editable-text" data-key="firstTitle" id="el-firstTitle">L'Édition Unique.</span> 
+</h2>
+<p class="font-light tracking-wide leading-relaxed max-w-lg" id="style-desc-wrapper"> 
+<span class="editable-text" data-key="firstDesc" id="el-firstDesc">
+Chaque pièce de nos collections exclusives est numérotée de 1 à 1000. Une fois la 
+limite mondiale franchie, le modèle cesse d'être produit pour intégrer l'histoire et la spéculation boursière de la marque. 
+</span> </p> 
+</div> </main> 
+<!-- PAGE 2: SHOWROOM (Le Vestiaire Limité) --> 
+<main id="page-showroom" class="page-section hidden flex-1 bg-[#0d0d0d] p-6 md:p-12 relative"> 
+<div class="absolute top-0 left-0 w-full h-[300px] overflow-hidden z-0">
+<div class="absolute inset-0 bg-gradient-to-b from-black/80 to-[#0d0d0d] z-10"></div> <img id="showroom-bg-media" class="w-full h-full object-cover opacity-30" 
+src="https://images.unsplash.com/photo-1542291026-7eec264c27ff? auto=format&fit=crop&q=80&w=1200" alt="Showroom Banner"> 
+</div> 
+<div class="max-w-7xl mx-auto relative z-10"> <!-- Title & Philosophy (Clickable edit) --> <div class="text-center mb-12 pt-8"> 
+<span class="text-xs tracking-[0.5em] text-amber-400 uppercase block mb-3"> <span class="editable-text" data-key="showroomCategoryTag">Exclusive 
+Wardrobe</span> </span> 
+<h2 class="text-4xl md:text-6xl font-serif text-white tracking-wide font-light">
+<span class="editable-text" data-key="showroomTitle">Le Vestiaire Limité</span> 
+</h2> 
+<div class="w-16 h-[1px] bg-amber-400 mx-auto mt-6"></div> </div> 
+<!-- Catalog Category Switchers --> 
+<div class="flex overflow-x-auto pb-4 mb-10 justify-start md:justify-center space-x-4 md:space-x-8 scrollbar-thin border-b border-neutral-900"> 
+<button onclick="filterShowroom('tous')" class="cat-tab px-4 py-2 text-xs tracking- widest uppercase font-bold text-white border-b-2 border-amber-400" id="cat-tous">Tous</button> 
+<button onclick="filterShowroom('casquette')" class="cat-tab px-4 py-2 text-xs tracking-widest uppercase font-bold text-neutral-500 hover:text-white" id="cat- casquette">Casquettes</button> 
+<button onclick="filterShowroom('basket')" class="cat-tab px-4 py-2 text-xs tracking- widest uppercase font-bold text-neutral-500 hover:text-white" id="cat-basket">Baskets</button> <button onclick="filterShowroom('tshirt')" class="cat-tab px-4 py-2 text-xs tracking- 
+widest uppercase font-bold text-neutral-500 hover:text-white" id="cat-tshirt">T-Shirts</button> <button onclick="filterShowroom('sac')" class="cat-tab px-4 py-2 text-xs tracking- 
+widest uppercase font-bold text-neutral-500 hover:text-white" id="cat-sac">Sacs à dos</button> <button onclick="filterShowroom('gants')" class="cat-tab px-4 py-2 text-xs tracking- 
+widest uppercase font-bold text-neutral-500 hover:text-white" id="cat-gants">Gants</button> <button onclick="filterShowroom('montre')" class="cat-tab px-4 py-2 text-xs tracking- 
+widest uppercase font-bold text-neutral-500 hover:text-white" id="cat-montre">Montres</button> <button onclick="filterShowroom('sweat')" class="cat-tab px-4 py-2 text-xs tracking- 
+widest uppercase font-bold text-neutral-500 hover:text-white" id="cat-sweat">Sweats</button> </div> 
+<!-- Grid Products list --> 
+<div id="showroom-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap- 8 transition-all duration-300"> 
+<!-- Populated dynamically --> </div> 
+</div> </main> 
+<!-- PAGE 3: TCHAT PASSION (Vidéos Interactives & Live chat) -->
+<main id="page-tchat" class="page-section hidden flex-1 bg-[#0c0c0c] p-4 md:p-8 relative"> 
+<div class="max-w-7xl mx-auto space-y-8"> 
+<!-- Headline Intro Section --> <div> 
+<span class="text-xs tracking-[0.4em] text-amber-400 uppercase">
+<span class="editable-text" data-key="tchatTag">Communauté Active</span> 
+</span>
+<h2 class="text-3xl font-serif text-white mt-2"> 
+<span class="editable-text" data-key="tchatTitle">Vidéos Passion de nos Membres</span> 
+</h2>
+<p class="text-xs text-neutral-400 mt-2"> 
+<span class="editable-text" data-key="tchatDesc">Ajoutez vos exploits directement via l'écran vidéo ou déposez un fichier avec le son actif.</span> 
+</p> </div> 
+<!-- THEATER LAYOUT: TOP SECTION -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"> 
+<!-- 1. Left Aspect: Outstanding Feature Video (MAXIMUM SPACE) --> 
+<div id="featured-post-container" class="lg:col-span-8 flex flex-col justify-between bg-neutral-900 border border-neutral-800 p-4 rounded-sm relative"> 
+<span class="absolute top-6 left-6 z-10 bg-amber-400 text-black text-[9px] font- sport font-black px-3 py-1 uppercase tracking-widest rounded-sm shadow-md"> 
+Dernier Chef-D'Œuvre Publié </span> 
+<!-- Premium Large Player Frame --> 
+<div class="aspect-video bg-black relative group rounded-sm overflow-hidden border border-neutral-950 shadow-2xl"> 
+<video id="tchat-featured-video" class="w-full h-full object-cover" controls playsinline onerror="handleVideoError(this)"> 
+<source src="https://assets.mixkit.co/videos/preview/mixkit-athlete-training-on- a-sunny-day-43403-large.mp4" type="video/mp4"> 
+</video> </div> 
+<!-- Featured Video Description / Context --> 
+<div class="mt-4 flex flex-col md:flex-row justify-between items-start md:items- center border-t border-neutral-800 pt-3 gap-2"> 
+<div>
+<h3 id="tchat-featured-title" class="text-sm font-bold tracking-widest text- 
+white uppercase">AeroCap Aero Performance</h3>
+<p id="tchat-featured-user" class="text-[10px] text-amber-400 mt-1 uppercase 
+font-sport tracking-wider">Par @Takumi_9</p> </div> 
+<div class="flex items-center space-x-4">
+<button onclick="likeFeaturedPost()" class="flex items-center space-x-2 text-xs 
+text-white hover:text-amber-400 transition-colors font-bold"> 
+<i class="fa-solid fa-fire text-amber-500 animate-pulse"></i> 
+<span id="tchat-featured-likes">242 Passionnés</span> </button> 
+</div> </div> 
+</div> 
+<!-- 2. Right Aspect: Video Posting / Local Uploading Zone --> 
+<div class="lg:col-span-4 bg-neutral-950 border border-neutral-900 p-6 rounded-sm flex flex-col justify-between shadow-2xl"> 
+<div>
+<span class="block text-[10px] uppercase tracking-[0.2em] font-sport font-black 
+text-amber-400 mb-2">Partager une Expérience</span>
+<h3 class="text-xs text-neutral-300 font-light mb-6">Importez votre propre 
+performance (MP4) depuis votre Mac ou iPhone. Seules les publications avec une vidéo chargée s'afficheront.</h3> 
+<!-- Direct Video Drop/Uploader Inside Video Screen Zone --> 
+<div class="group relative aspect-video bg-neutral-900 border-2 border-dashed border-neutral-800 hover:border-amber-400 rounded-sm flex flex-col items-center justify-center p-4 text-center cursor-pointer overflow-hidden transition-all duration-300 mb-6"> 
+<input type="file" id="direct-tchat-media-uploader" accept="video/*" onchange="directTchatVideoUpload(event)" class="absolute inset-0 opacity-0 z-20 cursor- pointer"> 
+<div class="relative z-10 space-y-2 pointer-events-none">
+<i class="fa-solid fa-circle-play text-3xl text-amber-400 group-hover:scale- 
+110 transition-transform duration-300"></i> <div class="space-y-1"> 
+<span class="block text-[11px] uppercase tracking-widest font-bold text- white">Importer une Vidéo</span> 
+<span class="block text-[8px] text-neutral-500">Choisir un fichier 
+local .mp4</span>
+</div> 
+</div> </div> 
+<!-- Post Input Fields --> <div class="space-y-3"> 
+<input type="text" id="post-title" placeholder="Titre de votre session sportive..." class="w-full text-xs p-3 bg-neutral-900 border border-neutral-800 text-white outline- none focus:border-amber-400 rounded-sm"> 
+<input type="text" id="post-user" placeholder="Votre Pseudo" class="w-full text-xs p-3 bg-neutral-900 border border-neutral-800 text-white outline-none focus:border-amber- 400 rounded-sm"> 
+</div> </div> 
+<button onclick="addNewPost()" class="w-full mt-4 py-3 bg-white text-black text- xs uppercase tracking-widest font-bold font-sport hover:bg-amber-400 transition-colors rounded- sm"> 
+Publier la vidéo </button> 
+</div> </div> 
+<!-- THEATER LAYOUT: BOTTOM SECTION (Other Videos & Live Discussion) --> <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 border-t border-neutral-900"> 
+<!-- Left Aspect: Feed stack of secondary publications --> <div class="lg:col-span-7 space-y-6"> 
+<h4 class="text-xs tracking-widest uppercase font-sport font-bold text-neutral-400 mb-4">Autres Publications</h4> 
+<div id="video-posts-feed" class="space-y-6"> <!-- Loaded dynamically --> 
+</div> </div> 
+<!-- Right Aspect: Lounge Chat --> 
+<div class="lg:col-span-5 flex flex-col h-[550px] bg-neutral-950 border border-neutral- 900 rounded-sm shadow-2xl"> 
+<div class="p-4 border-b border-neutral-900 flex justify-between items-center bg- neutral-900 text-white"> 
+<div>
+<span class="text-[10px] tracking-widest text-amber-400 uppercase">Live 
+Discussion</span> 
+<h3 class="text-xs tracking-widest uppercase font-sport font-bold">Benzjames 
+Lounge</h3>
+</div> 
+<span class="flex h-2.5 w-2.5 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg- 
+emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 
+bg-emerald-500"></span> </span> 
+</div> 
+<div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-black/40"> <!-- Messages loaded dynamically --> 
+</div> 
+<!-- Interactive message inputs -->
+<div class="p-4 border-t border-neutral-900 bg-neutral-900"> 
+<div class="flex space-x-2 mb-3">
+<input type="text" id="chat-pseudo" placeholder="Pseudo" class="w-1/3 text- 
+xs p-2 bg-neutral-950 border border-neutral-800 text-white outline-none focus:border-amber-400 rounded-sm" value="Anonyme"> 
+<span class="text-[10px] text-neutral-500 self-center uppercase tracking- wider">rejoint le salon</span> 
+</div>
+<div class="flex space-x-2"> 
+<input type="text" id="chat-text" placeholder="Entrez votre message..." class="flex-1 text-xs p-3 bg-neutral-950 border border-neutral-800 text-white outline-none focus:border-amber-400 rounded-sm" onkeydown="if(event.key === 'Enter') sendChatMessage()"> 
+<button onclick="sendChatMessage()" class="px-5 bg-white text-black hover:bg-amber-400 hover:text-black transition-colors rounded-sm"> 
+<i class="fa-solid fa-paper-plane"></i> </button> 
+</div> </div> 
+</div> </div> 
+</div> </main> 
+<!-- PAGE 4: COTES MARCHE (Spéculation & Authenticité) --> 
+<main id="page-market" class="page-section hidden flex-1 bg-[#0b0b0b] p-6 md:p-12 relative"> 
+<div class="max-w-7xl mx-auto space-y-16"> <!-- Header -->
+<div class="text-center pt-6"> 
+<span class="text-xs tracking-[0.5em] text-amber-400 uppercase block mb-3"> <span class="editable-text" data-key="marketTag">Marché Secondaire 
+Autonome</span> </span> 
+<h2 class="text-4xl md:text-6xl font-serif text-white tracking-wide font-light"> <span class="editable-text" data-key="marketTitle">Spéculation & 
+Authenticité</span> </h2> 
+<p class="text-xs text-neutral-400 max-w-2xl mx-auto mt-4 leading-relaxed"> <span class="editable-text" data-key="marketDesc"> 
+Le concept de rareté pure. Chaque pièce possède un numéro unique de 1/1000 à 1000/1000 et un algorithme crypté exclusif garantissant son authenticité éternelle sur le marché secondaire. 
+</span> </p> 
+<div class="w-16 h-[1px] bg-amber-400 mx-auto mt-6"></div> </div> 
+<!-- Dual Layout: Authenticator & Market values --> <div class="grid grid-cols-1 lg:grid-cols-2 gap-12"> 
+<!-- 1. Authenticator verification tool --> 
+<div class="p-8 bg-neutral-950 text-white rounded-sm border border-neutral-900 shadow-2xl flex flex-col justify-between"> 
+<div>
+<div class="flex items-center space-x-4 mb-6"> 
+<i class="fa-solid fa-shield-halved text-2xl text-amber-400 animate-pulse"></i> 
+<h3 class="text-lg tracking-widest uppercase font-sport font-bold">Laboratoire d'Authentification</h3> 
+</div>
+<p class="text-xs text-neutral-400 mb-6 leading-relaxed"> 
+Afin d'éviter toute contrefaçon de nos éditions limitées de 1000 pièces, entrez la catégorie de l'article, son numéro visible et la clé secrète pour certifier son origine. 
+</p> 
+<div class="space-y-4"> <div> 
+<label class="block text-[10px] tracking-widest uppercase text-neutral-400 mb-2">Sélectionnez la catégorie</label> 
+<select id="auth-category" class="w-full text-xs p-3 bg-neutral-900 border border-neutral-800 rounded-sm text-white focus:outline-none focus:border-amber-400"> 
+<option value="casquette">Casquette</option> <option value="basket">Baskets</option> <option value="tshirt">T-shirt</option> <option value="sac">Sac à dos</option> <option value="montre">Montre</option> 
+</select> </div> 
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4"> <div> 
+<label class="block text-[10px] tracking-widest uppercase text-neutral-400 mb-2">N° Apparent (1 à 1000)</label> 
+<input type="number" id="auth-visible-num" placeholder="Ex: 425" class="w-full text-xs p-3 bg-neutral-900 border border-neutral-800 rounded-sm text-white 
+focus:outline-none focus:border-amber-400"> </div> 
+<div>
+<label class="block text-[10px] tracking-widest uppercase text-neutral-400 
+mb-2">Clé Algorithme Secrète</label>
+<input type="text" id="auth-secret-num" placeholder="Ex: BJ-CAS-425- 
+SEC55A" class="w-full text-xs p-3 bg-neutral-900 border border-neutral-800 rounded-sm text- white focus:outline-none focus:border-amber-400"> 
+</div> </div> 
+</div> </div> 
+<div class="mt-8">
+<button onclick="verifyProductAuthenticity()" class="w-full py-4 bg-white text- 
+black text-xs uppercase tracking-widest font-bold font-sport hover:bg-amber-400 hover:text-black transition-all rounded-sm"> 
+Vérifier l'authenticité
+</button>
+<!-- Result Panel -->
+<div id="auth-result" class="hidden mt-4 p-4 border border-dashed rounded-sm 
+text-center"></div> </div> 
+</div> 
+<!-- 2. Live trading cotes --> <div class="space-y-6"> 
+<div class="border-b border-neutral-900 pb-4">
+<h3 class="text-lg uppercase tracking-widest font-sport font-bold text-white">La 
+Cote Officielle Benzjames</h3>
+<p class="text-xs text-neutral-400 mt-1">Variations de valeur certifiées lors des 
+dernières transactions privées.</p> </div> 
+<!-- Index lists -->
+<div class="space-y-4"> 
+<div class="flex justify-between items-center p-4 hover:bg-neutral-950 transition- colors border-b border-neutral-900"> 
+#001/1000)</span> 
+<div>
+<span class="text-xs font-bold text-white">AeroCap Nero-1 (Pièce 
+<span class="block text-[10px] text-neutral-500 mt-1">Valeur Originelle: 
+420 €</span>
+</div> 
+<div class="text-right">
+<span class="text-sm font-bold text-white">1 420 €</span>
+<span class="block text-[10px] text-emerald-500 font-bold mt-1"><i 
+class="fa-solid fa-arrow-trend-up"></i> +238%</span> </div> 
+</div> 
+<div class="flex justify-between items-center p-4 hover:bg-neutral-950 transition- colors border-b border-neutral-900"> 
+#042/1000)</span> 
+<div>
+<span class="text-xs font-bold text-white">ChronoStrider Blanc (Pièce 
+<span class="block text-[10px] text-neutral-500 mt-1">Valeur Originelle: 
+890 €</span>
+</div> 
+<div class="text-right">
+<span class="text-sm font-bold text-white">2 100 €</span>
+<span class="block text-[10px] text-emerald-500 font-bold mt-1"><i 
+class="fa-solid fa-arrow-trend-up"></i> +135%</span> </div> 
+</div> 
+<div class="flex justify-between items-center p-4 hover:bg-neutral-950 transition- colors border-b border-neutral-900"> 
+#777/1000)</span> 
+<div>
+<span class="text-xs font-bold text-white">Carbon Shield (Pièce 
+<span class="block text-[10px] text-neutral-500 mt-1">Valeur Originelle: 1 
+200 €</span>
+</div> 
+<div class="text-right">
+<span class="text-sm font-bold text-white">3 450 €</span>
+<span class="block text-[10px] text-emerald-500 font-bold mt-1"><i 
+class="fa-solid fa-arrow-trend-up"></i> +187%</span> </div> 
+</div> </div> 
+</div> </div> 
+<div class="border-t border-neutral-900 pt-12"> 
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb- 8 gap-4"> 
+<div>
+<h3 class="text-2xl uppercase tracking-widest font-sport font-bold text- 
+white">Enchères et Transactions Privées</h3>
+<p class="text-xs text-neutral-400 mt-1">Publiez votre article certifié ou misez 
+sur une pièce d'exception.</p> </div> 
+<button onclick="openPostItemModal()" class="px-6 py-3.5 bg-white text-black text-xs uppercase tracking-widest font-bold hover:bg-amber-400 hover:text-black transition-all rounded-sm shadow-lg"> 
+Vendre un article </button> 
+</div> 
+<!-- Bids listings card grid -->
+<div id="bids-container" class="grid grid-cols-1 md:grid-cols-2 gap-8"> 
+<!-- Loaded dynamically --> </div> 
+</div> </div> 
+</main> 
+<!-- Global Footer -->
+<footer class="bg-black text-neutral-500 text-[10px] py-12 px-6 border-t border-neutral-900"> 
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0"> 
+<p class="tracking-widest">&copy; 2026 Benzjames. Tous droits réservés. Référence technique : Benzjamesapplicode9juillet26.pdf</p> 
+<div class="flex space-x-8 tracking-widest uppercase">
+<a href="#" class="hover:text-white transition-colors">Termes & Conditions</a>
+<a href="#" class="hover:text-white transition-colors">Garantie Spécificité 1000</a> <a href="#" class="hover:text-white transition-colors">Contact</a> 
+</div> </div> 
+</footer> </div> 
+<!-- Bid Auction Modal --> 
+<div id="post-item-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4"> 
+<div class="bg-neutral-950 max-w-md w-full p-6 rounded-sm border border-neutral-800 shadow-2xl relative"> 
+<button onclick="closePostItemModal()" class="absolute top-4 right-4 text-neutral-400 hover:text-white"> 
+<i class="fa-solid fa-xmark text-lg"></i> </button> 
+<h3 class="text-lg uppercase tracking-widest font-sport font-bold mb-4 text-white">Mettre un article aux enchères</h3> 
+<div class="space-y-4"> <div> 
+<label class="block text-[10px] uppercase tracking-widest text-neutral-400 mb- 1">Nom de la pièce</label> 
+<input type="text" id="auction-item-name" placeholder="Ex: AeroCap Nero" class="w-full text-xs p-3 bg-neutral-900 border border-neutral-800 text-white focus:outline-none focus:border-amber-400 rounded-sm"> 
+</div> 
+<div class="grid grid-cols-2 gap-4"> <div> 
+<label class="block text-[10px] uppercase tracking-widest text-neutral-400 mb- 1">Numéro (X/1000)</label> 
+<input type="number" id="auction-item-num" placeholder="Ex: 145" class="w-full text-xs p-3 bg-neutral-900 border border-neutral-800 text-white focus:outline-none focus:border- amber-400 rounded-sm"> 
+</div> <div> 
+<label class="block text-[10px] uppercase tracking-widest text-neutral-400 mb- 1">Prix de départ (€)</label> 
+<input type="number" id="auction-item-price" placeholder="Ex: 500" class="w-full text-xs p-3 bg-neutral-900 border border-neutral-800 text-white focus:outline-none focus:border- amber-400 rounded-sm"> 
+</div> </div> 
+<div>
+<label class="block text-[10px] uppercase tracking-widest text-neutral-400 mb- 
+1">Photo de l'article</label>
+<select id="auction-item-img-select" class="w-full text-xs p-3 bg-neutral-900 border 
+border-neutral-800 text-white focus:outline-none focus:border-amber-400 rounded-sm mb-2"> <option value="https://images.unsplash.com/photo-1588850561407-ed78c282e89b? 
+auto=format&fit=crop&q=80&w=400">Casquette Luxe Noire</option>
+<option value="https://images.unsplash.com/photo-1542291026-7eec264c27ff? 
+auto=format&fit=crop&q=80&w=400">Basket Chrono Strider</option>
+<option value="https://images.unsplash.com/photo-1553062407-98eeb64c6a62? 
+auto=format&fit=crop&q=80&w=400">Fibre Carbon Pack</option>
+<option value="https://images.unsplash.com/photo-1523275335684-37898b6baf30? 
+auto=format&fit=crop&q=80&w=400">Chronographe Stealth</option> </select> 
+</div> 
+<button onclick="createAuction()" class="w-full py-4 bg-white text-black text-xs uppercase tracking-widest font-bold font-sport hover:bg-amber-400 hover:text-black transition- colors"> 
+Lancer l'enchère </button> 
+</div> </div> 
+</div> 
+<!-- Master Control Hub Modal --> 
+<div id="admin-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4"> 
+<div class="bg-neutral-950 max-w-lg w-full p-6 rounded-sm border border-neutral-800 shadow-2xl relative max-h-[90vh] overflow-y-auto"> 
+<button onclick="closeAdminModal()" class="absolute top-4 right-4 text-neutral-400 hover:text-white"> 
+<i class="fa-solid fa-xmark text-lg"></i> </button> 
+<div id="admin-auth-panel">
+<h3 class="text-lg uppercase tracking-widest font-sport font-bold mb-4 text- 
+white">Identification Abonné Master</h3>
+<p class="text-xs text-neutral-400 mb-4 leading-relaxed">Entrez le passkey pour activer 
+l'édition de texte au clic, les fonctions de déconnexion et d'import de médias.</p> <div class="space-y-4"> 
+<input type="password" id="admin-pass" placeholder="Code secret (Denis007)..." class="w-full text-xs p-3 bg-neutral-900 border border-neutral-800 text-white focus:outline-none focus:border-amber-400 rounded-sm"> 
+<button onclick="verifyAdminPass()" class="w-full py-3 bg-white text-black text-xs uppercase tracking-widest font-bold font-sport hover:bg-amber-400 hover:text-black transition- colors"> 
+S'identifier </button> 
+<p id="admin-auth-error" class="hidden text-xs text-red-500 font-bold tracking-wider uppercase mt-2">CODE ERRONÉ.</p> 
+</div> </div> 
+<!-- Master Dashboard layout (Visible only when authenticated) --> <div id="admin-panel" class="hidden space-y-6 text-neutral-300"> 
+<h3 class="text-lg uppercase tracking-widest font-sport font-bold text-white border-b border-neutral-900 pb-3 flex items-center justify-between"> 
+<span>Panneau Master</span> 
+<span class="text-[10px] tracking-widest text-emerald-400 font-bold"><i class="fa- solid fa-circle animate-pulse"></i> Connecté</span> 
+</h3> 
+<!-- Deactivate Master button -->
+<div class="p-4 bg-neutral-900/40 rounded border border-neutral-800 space-y-2"> 
+<h4 class="text-xs uppercase font-bold tracking-widest text-amber-400">Statut du Compte</h4> 
+<button onclick="deactivateMasterMode()" class="w-full py-3 bg-red-950/40 hover:bg-red-900/60 text-red-400 border border-red-500/30 text-xs uppercase tracking-widest font- bold font-sport rounded-sm transition-colors"> 
+<i class="fa-solid fa-power-off mr-2"></i>Désactiver le Mode Master </button> 
+</div> 
+<!-- Setup Media Customization with Local Uploads --> <div class="space-y-4"> 
+<div class="p-4 bg-neutral-900/60 rounded border border-neutral-800 space-y-3"> <h4 class="text-xs uppercase font-bold tracking-widest text-amber-400">Média 
+Page First (Accueil)</h4> 
+<input type="file" accept="video/*, image/*" onchange="directFirstPageUpload(event)" class="block w-full text-xs text-neutral-400"> 
+<span class="text-[8px] text-neutral-500">Note: Modifiable également directement depuis l'écran First !</span> 
+</div> 
+<!-- Other pages media upload configurations -->
+<div class="p-4 bg-neutral-900/60 rounded border border-neutral-800 space-y-4"> 
+<h4 class="text-xs uppercase font-bold tracking-widest text-amber-400">Média des Autres Pages</h4> 
+<div>
+<label class="block text-[10px] text-neutral-400 uppercase tracking-wider mb- 
+1">Bannière Showroom</label>
+<input type="file" accept="image/*" onchange="uploadLocalMedia(event, 
+'showroom')" class="block w-full text-xs text-neutral-400"> </div> 
+</div> 
+<!-- New Product Insertion -->
+<div class="p-4 bg-neutral-900/60 rounded border border-neutral-800 space-y-4"> 
+<h4 class="text-xs uppercase font-bold tracking-widest text-amber-400">Ajouter une Pièce au Vestiaire</h4> 
+<div class="grid grid-cols-2 gap-2">
+<input type="text" id="new-item-name" placeholder="Nom de l'article" 
+class="text-xs p-2 bg-neutral-950 border border-neutral-800 text-white rounded">
+<select id="new-item-cat" class="text-xs p-2 bg-neutral-950 border border- 
+neutral-800 text-white rounded">
+<option value="casquette">Casquette</option> 
+<option value="basket">Baskets</option> <option value="tshirt">T-shirt</option> <option value="sac">Sac à dos</option> <option value="montre">Montre</option> <option value="sweat">Sweat</option> 
+</select> </div> 
+<div class="grid grid-cols-2 gap-2">
+<input type="number" id="new-item-price" placeholder="Prix (€)" class="text-xs 
+p-2 bg-neutral-950 border border-neutral-800 text-white rounded">
+<input type="number" id="new-item-visible" placeholder="N° Pièce (1-1000)" 
+class="text-xs p-2 bg-neutral-950 border border-neutral-800 text-white rounded" min="1" max="1000"> 
+</div> 
+<input type="text" id="new-item-comment" placeholder="Commentaire / Description" class="w-full text-xs p-2 bg-neutral-950 border border-neutral-800 text-white rounded"> 
+<div>
+<label class="block text-[10px] text-neutral-400 uppercase mb-1">Image 
+Produit</label> 
+<input type="file" id="new-item-img-file" accept="image/*" class="block w-full text-xs text-neutral-400"> 
+</div> </div> 
+<button onclick="saveAdminChanges()" class="w-full py-4 bg-white text-black text-xs uppercase tracking-widest font-bold font-sport hover:bg-amber-400 hover:text-black transition- all"> 
+Fermer & Actualiser </button> 
+</div> </div> 
+</div> </div> 
+<!-- Direct Text Editor Modal with Advanced parameters --> 
+<div id="text-editor-modal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4"> 
+<div class="bg-neutral-950 max-w-md w-full p-6 rounded-sm border border-neutral-800 shadow-2xl space-y-4"> 
+<h3 class="text-xs uppercase tracking-widest font-sport font-bold text-amber-400 flex justify-between items-center"> 
+<span>Atelier Master de Design Typographique</span> 
+<i class="fa-solid fa-sliders text-amber-400 text-sm"></i> </h3> 
+<div class="space-y-4"> <!-- Text Area Input --> <div> 
+<label class="block text-[9px] uppercase tracking-widest text-neutral-400 mb- 2">Contenu du Texte</label> 
+<textarea id="text-editor-input" rows="4" class="w-full text-xs p-3 bg-neutral-900 border border-neutral-800 text-white focus:outline-none focus:border-amber-400 rounded-sm"></textarea> 
+</div> 
+<!-- Custom Parameters (Visible especially for Page First style configs) -->
+<div id="first-only-parameters" class="space-y-4 border-t border-neutral-900 pt-4"> 
+<span class="block text-[10px] font-bold text-neutral-300 uppercase tracking- wider">Style Visuel (Édition en Direct)</span> 
+<!-- Font Family Selector --> <div> 
+<label class="block text-[9px] uppercase tracking-widest text-neutral-400 mb- 1">Police de Caractère (Font)</label> 
+<select id="text-editor-font" class="w-full text-xs p-2 bg-neutral-900 border border- neutral-800 rounded text-white focus:border-amber-400"> 
+<option value="font-sport">Sport / Automobile (Oswald)</option> <option value="font-armani">Luxe Armani (Montserrat)</option> <option value="font-serif">Éditorial Prestige (Playfair Serif)</option> 
+</select> </div> 
+<!-- Size (Tailwind class or raw style mapping) --> <div> 
+<label class="block text-[9px] uppercase tracking-widest text-neutral-400 mb-1 flex justify-between"> 
+<span>Taille de Police (Size)</span> 
+<span id="text-editor-size-label" class="text-amber-400 font-bold">16px</span> </label> 
+<input type="range" id="text-editor-size" min="10" max="110" value="16" oninput="updateSizeSliderLabel(this.value)" class="w-full accent-amber-400"> 
+</div> 
+<!-- Color Picker --> <div> 
+<label class="block text-[9px] uppercase tracking-widest text-neutral-400 mb- 1">Couleur du Texte (Color)</label> 
+<div class="flex items-center space-x-3">
+<input type="color" id="text-editor-color" class="w-10 h-10 bg-neutral-900 
+border border-neutral-800 cursor-pointer rounded-sm">
+<input type="text" id="text-editor-color-hex" class="flex-1 text-xs p-2 bg-neutral- 
+900 border border-neutral-800 text-white rounded uppercase" placeholder="#FFFFFF" oninput="syncColorPicker(this.value)"> 
+</div>
+<div class="flex space-x-2 mt-2"> 
+<button onclick="setFastColor('#ffffff')" class="w-4 h-4 rounded-full bg-white border border-neutral-800" title="Blanc pur"></button> 
+<button onclick="setFastColor('#d4af37')" class="w-4 h-4 rounded-full bg- [#d4af37] border border-neutral-800" title="Or de prestige"></button> 
+<button onclick="setFastColor('#a3a3a3')" class="w-4 h-4 rounded-full bg- [#a3a3a3] border border-neutral-800" title="Platine"></button> 
+<button onclick="setFastColor('#fbcfe8')" class="w-4 h-4 rounded-full bg- [#fbcfe8] border border-neutral-800" title="Rose poudré"></button> 
+</div> </div> 
+</div> 
+<!-- Control Buttons -->
+<div class="flex space-x-3 border-t border-neutral-900 pt-4"> 
+<button onclick="closeTextEditor()" class="flex-1 py-2.5 bg-neutral-900 text-white text-xs uppercase tracking-widest border border-neutral-800 rounded-sm"> 
+Annuler
+</button>
+<button onclick="saveTextEditor()" class="flex-1 py-2.5 bg-white text-black text-xs 
+uppercase tracking-widest font-bold hover:bg-amber-400 hover:text-black transition-colors rounded-sm"> 
+Confirmer </button> 
+</div> </div> 
+</div> </div> 
+<script>
+// Web Audio Context fallback to guarantee error-free setup in sandboxed preview frames let audioCtxInstance = null; 
+function getAudioCtx() { if (!audioCtxInstance) { 
+try {
+audioCtxInstance = new (window.AudioContext || window.webkitAudioContext)(); 
+} catch (e) {
+console.warn("AudioContext initialization blocked or unsupported by browser sandbox 
+policy.");
+} 
+} 
+return audioCtxInstance; } 
+function playLaserSound() { const ctx = getAudioCtx();
+if (!ctx) return;
+if (ctx.state === 'suspended') { 
+ctx.resume(); } 
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = 'sawtooth';
+osc.frequency.setValueAtTime(60, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(920, ctx.currentTime + 1.5); 
+gain.gain.setValueAtTime(0.2, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.5); 
+const filter = ctx.createBiquadFilter();
+filter.type = 'highpass'; filter.frequency.setValueAtTime(350, ctx.currentTime); 
+osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination); 
+osc.start(); 
+osc.stop(ctx.currentTime + 1.5); } 
+function playSuccessSound() { const ctx = getAudioCtx();
+if (!ctx) return;
+if (ctx.state === 'suspended') { 
+ctx.resume(); } 
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = 'sine';
+osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5 osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.15); // E5 osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.3); // G5 
+gain.gain.setValueAtTime(0.12, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6); 
+osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.6); 
+} 
+// Custom High-End Toast Notification system (Replacing default system alerts completely) function showToast(message, type = 'success') { 
+const container = document.getElementById('toast-container');
+if (!container) return;
+const toast = document.createElement('div');
+toast.className = `p-4 rounded-sm border backdrop-blur-md transition-all duration-300 
+transform translate-y-2 opacity-0 flex items-center space-x-3 pointer-events-auto shadow-2xl text- xs tracking-widest uppercase font-sport ${ 
+type === 'success'
+? 'bg-neutral-900/95 border-emerald-500/50 text-emerald-400' : 'bg-neutral-900/95 border-red-500/50 text-red-400' 
+}`; 
+const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'; toast.innerHTML = `<i class="fa-solid ${icon} text-lg"></i> <span>${message}</span>`; container.appendChild(toast); 
+setTimeout(() => { toast.classList.remove('translate-y-2', 'opacity-0'); 
+}, 50); 
+setTimeout(() => { toast.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => toast.remove(), 300); 
+}, 3500); } 
+// IndexedDB database manager to serialize and deserialize heavy media using ArrayBuffers const DB_NAME = 'BenzjamesDB';
+const DB_VERSION = 1;
+const STORE_NAME = 'mediaStore'; 
+function getDB() {
+return new Promise((resolve, reject) => { 
+const request = indexedDB.open(DB_NAME, DB_VERSION); request.onupgradeneeded = (e) => { 
+const db = e.target.result;
+if (!db.objectStoreNames.contains(STORE_NAME)) { 
+db.createObjectStore(STORE_NAME); } 
+};
+request.onsuccess = (e) => resolve(e.target.result); request.onerror = (e) => reject(e.target.error); 
+}); } 
+async function saveMediaToDB(key, data) { try { 
+const db = await getDB();
+const tx = db.transaction(STORE_NAME, 'readwrite');
+const store = tx.objectStore(STORE_NAME);
+store.put(data, key);
+return new Promise((resolve) => tx.oncomplete = () => resolve(true)); 
+} catch (e) {
+console.error("Failed to save media in IndexedDB:", e); 
+} } 
+async function getMediaFromDB(key) { try { 
+const db = await getDB();
+const tx = db.transaction(STORE_NAME, 'readonly'); const store = tx.objectStore(STORE_NAME);
+const request = store.get(key);
+return new Promise((resolve) => { 
+request.onsuccess = () => resolve(request.result); }); 
+} catch (e) {
+console.error("Failed to fetch media from IndexedDB:", e); return null; 
+} } 
+// Helper to convert File/Blob object to binary ArrayBuffer securely function fileToArrayBuffer(file) { 
+return new Promise((resolve, reject) => { const reader = new FileReader(); reader.readAsArrayBuffer(file); reader.onload = () => resolve(reader.result); reader.onerror = (e) => reject(e); 
+}); } 
+const state = {
+currentPage: 'first', isAdmin: false, showroomCategory: 'tous', 
+// Customizable strings customTexts: { 
+introLimitTag: "Série Limitée • 1000 Pièces", introTitle: "Benzjames",
+introSubtitle: "Automotive & Fashion Innovation", firstSubtitle: "Maison de Spéculation Athlétique", firstTitle: "L'Édition Unique.", 
+firstDesc: "Chaque pièce de nos collections exclusives est numérotée de 1 à 1000. Une fois la limite mondiale franchie, le modèle cesse d'être produit pour intégrer l'histoire et la spéculation boursière de la marque.", 
+showroomCategoryTag: "Exclusive Wardrobe",
+showroomTitle: "Le Vestiaire Limité",
+tchatTag: "Communauté Active",
+tchatTitle: "Vidéos Passion de nos Membres",
+tchatDesc: "Seuls les écrans contenant une vidéo chargée s'affichent de manière 
+organique.",
+marketTag: "Marché Secondaire Autonome",
+marketTitle: "Spéculation & Authenticité",
+marketDesc: "Le concept de rareté pure. Chaque pièce possède un numéro unique de 
+1/1000 à 1000/1000 et un algorithme crypté exclusif garantissant son authenticité éternelle sur le marché secondaire." 
+}, 
+// Dynamic Styling Configuration for Page First Hero elements firstStyles: { 
+firstSubtitle: { font: "font-sport", color: "#f59e0b", size: "12" }, firstTitle: { font: "font-sport", color: "#ffffff", size: "72" }, firstDesc: { font: "font-armani", color: "#d4d4d8", size: "14" } 
+}, 
+// Media tracks and state references media: { 
+first: { type: 'video', url: 'https://assets.mixkit.co/videos/preview/mixkit-sports-car- driving-on-a-road-at-sunset-40286-large.mp4' }, 
+showroom: { type: 'image', url: 'https://images.unsplash.com/photo-1542291026- 7eec264c27ff?auto=format&fit=crop&q=80&w=1200' } 
+}, 
+// Products list products: [ 
+{
+id: 'p1', 
+category: 'casquette',
+name: 'AeroCap Nero-1',
+price: 420,
+rating: 4.9,
+comment: 'Incroyable coupe profilée en tissu hydrophobe pour la vitesse.', image: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b? 
+auto=format&fit=crop&q=80&w=600', numberInSeries: 42, 
+privateSerial: 'BJ-CAS-042-SEC49B2' }, 
+{
+id: 'p2', 
+category: 'basket',
+name: 'ChronoStrider Blanc',
+price: 890,
+rating: 5.0,
+comment: 'Sensation de lévitation pure sur circuit urbain.', 
+image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff? auto=format&fit=crop&q=80&w=600', 
+numberInSeries: 145, 
+privateSerial: 'BJ-BAS-145-SEC21F9' }, 
+{
+id: 'p3', 
+category: 'tshirt',
+name: 'Veloce Tee',
+price: 290,
+rating: 4.7,
+comment: 'Coton de prestige, respirabilité supérieure.',
+image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518? 
+auto=format&fit=crop&q=80&w=600', numberInSeries: 8, 
+privateSerial: 'BJ-TSH-008-SEC77X5' }, 
+{
+id: 'p4', 
+category: 'sac',
+name: 'ShieldPack Carbon',
+price: 1200,
+rating: 4.8,
+comment: 'Coque de protection rigide infusée en fibre de carbone.', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62? 
+auto=format&fit=crop&q=80&w=600', numberInSeries: 777, 
+privateSerial: 'BJ-SAC-777-SEC18A4' }, 
+{
+id: 'p5', 
+category: 'montre',
+name: 'Chronographe Squelette Stealth',
+price: 3400,
+rating: 4.9,
+comment: 'Verre saphir inrayable, mécanisme suisse apparent.',
+image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30? 
+auto=format&fit=crop&q=80&w=600', numberInSeries: 1, 
+privateSerial: 'BJ-MON-001-SEC99W2' } 
+], 
+// Video feeds posts posts: [ 
+{
+id: 'post1',
+title: 'High Performance Run dans les rues de Tokyo',
+user: 'Takumi_9',
+videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-athlete-training-on-a-sunny- 
+day-43403-large.mp4', likes: 242, 
+comments: ['Légèreté absolue pour la vitesse !', 'Vraiment stylée la veste.'] }, 
+{
+id: 'post2',
+title: 'Match-point au coucher de soleil',
+user: 'FedererFan',
+videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-professional-tennis-player- 
+hitting-a-ball-with-racket-40439-large.mp4', likes: 189, 
+comments: ['Un coup droit incroyable!'] } 
+], 
+// Chat records chatMessages: [ 
+{ id: 1, pseudo: 'Julien_B', text: "Est-ce que quelqu'un a réussi à obtenir le numéro #007 de l'AeroCap ?" }, 
+{ id: 2, pseudo: 'BenzJames_Fan', text: "Je l'ai vu passer en enchère hier à plus de 1500€ ! La cote explose." }, 
+{ id: 3, pseudo: 'Arthur', text: "Le t-shirt Veloce est d'une qualité incroyable." } ], 
+// Auction objects auctions: [ 
+{
+id: 'auc1', 
+name: 'AeroCap Nero-1', numberInSeries: 77, startingPrice: 420, currentBid: 980, 
+bidder: 'LuxCollector', 
+image: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b? auto=format&fit=crop&q=80&w=400' 
+}, { 
+auto=format&fit=crop&q=80&w=400' } 
+] }; 
+// Cache recovery of custom configurations
+if (localStorage.getItem('bj_custom_texts_2026')) { 
+try {
+state.customTexts = JSON.parse(localStorage.getItem('bj_custom_texts_2026')); 
+} catch(e) {} 
+id: 'auc2',
+name: 'ChronoStrider Blanc',
+numberInSeries: 42,
+startingPrice: 890,
+currentBid: 1750,
+bidder: 'SpeedDemon',
+image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff? 
+}
+if (localStorage.getItem('bj_first_styles_2026')) { 
+try {
+state.firstStyles = JSON.parse(localStorage.getItem('bj_first_styles_2026')); 
+} catch(e) {} } 
+let hasEntered = false; 
+function enterApp() {
+if (hasEntered) return; hasEntered = true; playLaserSound(); 
+const intro = document.getElementById('intro-screen'); intro.classList.add('opacity-0', 'pointer-events-none'); 
+setTimeout(() => {
+intro.classList.add('hidden'); document.getElementById('app-container').classList.remove('hidden'); navigate('first');
+showToast("Univers Benzjames débloqué", "success"); 
+}, 1000); } 
+function handleIntroHover() { if (state.isAdmin) return; enterApp(); 
+} 
+function handleIntroTouch() { if (state.isAdmin) return; enterApp(); 
+} 
+// Dynamic Video Error Handling on Tchat page (Hides failed or empty media posts gracefully) function handleVideoError(videoElement) { 
+console.warn("Video failed to load: ", videoElement.src); 
+const parentPost = videoElement.closest('.bg-neutral-900') || videoElement.closest('.bg- white') || videoElement.closest('#featured-post-container'); 
+if (parentPost) {
+parentPost.style.display = 'none';
+showToast("Une publication incomplète a été masquée automatiquement.", "error"); 
+} } 
+function handleFirstVideoError(videoElement) {
+console.warn("Hero video failed to load, switching to poster image."); document.getElementById('first-bg-img').src = "https://images.unsplash.com/photo- 
+1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=1200"; document.getElementById('first-bg-img').classList.remove('hidden'); videoElement.classList.add('hidden'); 
+} 
+function navigate(pageId) { state.currentPage = pageId; 
+// Hide sections
+document.querySelectorAll('.page-section').forEach(p => p.classList.add('hidden')); 
+// Show active page
+const activePage = document.getElementById(`page-${pageId}`); if (activePage) { 
+activePage.classList.remove('hidden'); } 
+// Desktop highlights tabs document.querySelectorAll('.nav-tab').forEach(tab => { 
+tab.classList.remove('text-white', 'border-amber-400'); 
+tab.classList.add('text-neutral-400', 'border-transparent'); }); 
+const activeTab = document.getElementById(`nav-${pageId}`); if (activeTab) { 
+activeTab.classList.remove('text-neutral-400', 'border-transparent'); 
+activeTab.classList.add('text-white', 'border-amber-400'); } 
+// Mobile highlights tabs document.querySelectorAll('.mobile-nav-tab').forEach(tab => { 
+tab.classList.remove('text-white', 'border-amber-400'); 
+tab.classList.add('text-neutral-400', 'border-transparent'); }); 
+const activeMobileTab = document.getElementById(`m-nav-${pageId}`); if (activeMobileTab) { 
+activeMobileTab.classList.remove('text-neutral-400', 'border-transparent'); 
+activeMobileTab.classList.add('text-white', 'border-amber-400'); } 
+// Page triggers
+if (pageId === 'showroom') { 
+renderShowroom();
+} else if (pageId === 'tchat') { 
+renderTchatFeed(); 
+renderChatHistory();
+} else if (pageId === 'market') { 
+renderAuctions(); } 
+applyAllTexts(); 
+applyCustomFirstStyles(); } 
+async function directFirstPageUpload(event) { const file = event.target.files[0]; 
+if (!file) return; 
+try {
+const isVideo = file.type.startsWith('video/'); const arrayBuffer = await fileToArrayBuffer(file); 
+// Store arrayBuffer + type natively inside IndexedDB
+await saveMediaToDB('first_media', { arrayBuffer, type: file.type }); 
+const blob = new Blob([arrayBuffer], { type: file.type }); const localURL = URL.createObjectURL(blob); 
+state.media.first = {
+type: isVideo ? 'video' : 'image', url: localURL 
+}; 
+applyFirstPageMedia(); 
+showToast("Média de la page First enregistré et conservé !", "success"); } catch (err) { 
+console.error("Storage error:", err); 
+showToast("Erreur lors de la sauvegarde locale.", "error"); } 
+} 
+async function directTchatVideoUpload(event) { const file = event.target.files[0];
+if (!file) return; 
+try {
+const pseudo = document.getElementById('chat-pseudo').value || 'Membre'; const titleInput = document.getElementById('post-title').value.trim() || 
+file.name.substring(0, 35) || "Vidéo passion en direct"; const arrayBuffer = await fileToArrayBuffer(file); 
+// Store raw binary ArrayBuffer natively inside IndexedDB 
+await saveMediaToDB('tchat_latest_post', { arrayBuffer, type: file.type, title: titleInput, user: pseudo }); 
+const blob = new Blob([arrayBuffer], { type: file.type }); const localURL = URL.createObjectURL(blob); 
+const newPost = {
+id: `post_direct_${Date.now()}`,
+title: titleInput,
+user: pseudo,
+videoUrl: localURL,
+likes: 1,
+comments: ["Nouvelle performance importée en direct avec le son actif !"] 
+}; 
+state.posts.unshift(newPost);
+renderTchatFeed();
+showToast("Votre vidéo a été publiée et conservée !", "success"); 
+} catch (err) {
+console.error("Tchat upload failure:", err); showToast("Erreur lors de la publication.", "error"); 
+} } 
+// Standard uploader for multiple sources (including background showroom banner) async function uploadLocalMedia(event, targetPage) { 
+const file = event.target.files[0]; if (!file) return; 
+try {
+const isVideo = file.type.startsWith('video/'); const arrayBuffer = await fileToArrayBuffer(file); 
+await saveMediaToDB(`${targetPage}_media`, { arrayBuffer, type: file.type }); 
+const blob = new Blob([arrayBuffer], { type: file.type }); const localURL = URL.createObjectURL(blob); 
+state.media[targetPage] = {
+type: isVideo ? 'video' : 'image', url: localURL 
+}; 
+showToast(`Média de ${targetPage.toUpperCase()} modifié et persistant !`, "success"); 
+if (targetPage === 'first') { applyFirstPageMedia(); 
+} else if (targetPage === 'showroom') { applyShowroomMedia(); 
+}
+} catch (err) { 
+console.error("Showroom banner upload error:", err); 
+showToast("Échec de la sauvegarde locale.", "error"); } 
+} 
+function applyFirstPageMedia() {
+const videoEl = document.getElementById('first-bg-video'); const imgEl = document.getElementById('first-bg-img'); const mediaConfig = state.media.first; 
+if (mediaConfig.type === 'video') {
+imgEl.classList.add('hidden');
+videoEl.classList.remove('hidden');
+videoEl.src = mediaConfig.url;
+videoEl.muted = true; // Kept muted by default for browser sandbox policies, toggled via 
+audio control 
+videoEl.load(); 
+videoEl.play().catch(e => console.log("Autoplay policies caught context. Audio button enables high-fidelity sounds.")); 
+} else { videoEl.classList.add('hidden'); imgEl.classList.remove('hidden'); imgEl.src = mediaConfig.url; 
+} } 
+function toggleFirstAudio() {
+const videoEl = document.getElementById('first-bg-video'); const iconEl = document.getElementById('audio-btn-icon'); const textEl = document.getElementById('audio-btn-text'); const dotEl = document.getElementById('audio-wave-dot'); 
+if (!videoEl) return; 
+if (videoEl.muted) {
+videoEl.muted = false;
+iconEl.className = "fa-solid fa-volume-high text-amber-400";
+textEl.innerText = "Audio Actif (Échappement Sport)";
+dotEl.className = "relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"; showToast("Moteur Benzjames vrombrissant", "success");
+playSuccessSound(); 
+} else {
+videoEl.muted = true;
+iconEl.className = "fa-solid fa-volume-xmark";
+textEl.innerText = "Son désactivé (Moteur coupé)";
+dotEl.className = "relative inline-flex rounded-full h-1.5 w-1.5 bg-amber-500"; showToast("Audio mis en sourdine", "success"); 
+} } 
+function applyShowroomMedia() {
+const bgEl = document.getElementById('showroom-bg-media'); if (bgEl && state.media.showroom) { 
+bgEl.src = state.media.showroom.url; } 
+} 
+let editingKey = null; 
+function applyAllTexts() { document.querySelectorAll('.editable-text').forEach(elem => { 
+const key = elem.getAttribute('data-key');
+if (key && state.customTexts[key] !== undefined) { 
+elem.innerText = state.customTexts[key]; } 
+// Add pointer cursor/borders if master is online if (state.isAdmin) { 
+elem.classList.add('editable-active'); elem.onclick = (e) => { 
+e.stopPropagation(); e.preventDefault(); openTextEditor(key); 
+};
+} else { 
+elem.classList.remove('editable-active'); 
+elem.onclick = null; } 
+}); 
+// Toggle inline direct video uploader visibility based on master status
+const directUploader = document.getElementById('first-direct-uploader-container'); if (state.isAdmin) { 
+directUploader.classList.remove('hidden'); } else { 
+directUploader.classList.add('hidden'); } 
+} 
+function applyCustomFirstStyles() {
+const root = document.documentElement; 
+if (state.firstStyles.firstSubtitle) {
+root.style.setProperty('--subtitle-size', state.firstStyles.firstSubtitle.size + 'px'); const subWrapper = document.getElementById('style-subtitle-wrapper');
+if (subWrapper) { 
+subWrapper.className = "block mb-4 tracking-[0.5em] uppercase font-bold " + state.firstStyles.firstSubtitle.font; 
+document.getElementById('el-firstSubtitle').style.color = state.firstStyles.firstSubtitle.color; 
+} } 
+if (state.firstStyles.firstTitle) {
+root.style.setProperty('--title-size', state.firstStyles.firstTitle.size + 'px'); const titleWrapper = document.getElementById('style-title-wrapper'); if (titleWrapper) { 
+titleWrapper.className = "italic uppercase tracking-tighter mb-4 leading-tight " + state.firstStyles.firstTitle.font; 
+document.getElementById('el-firstTitle').style.color = state.firstStyles.firstTitle.color; } 
+} 
+if (state.firstStyles.firstDesc) {
+root.style.setProperty('--desc-size', state.firstStyles.firstDesc.size + 'px'); const descWrapper = document.getElementById('style-desc-wrapper'); if (descWrapper) { 
+descWrapper.className = "font-light tracking-wide leading-relaxed max-w-lg " + state.firstStyles.firstDesc.font; 
+document.getElementById('el-firstDesc').style.color = state.firstStyles.firstDesc.color; 
+} } 
+} 
+function openTextEditor(key) {
+editingKey = key;
+const textModal = document.getElementById('text-editor-modal');
+const textInput = document.getElementById('text-editor-input');
+const paramsPanel = document.getElementById('first-only-parameters'); 
+textInput.value = state.customTexts[key]; 
+// Show advanced style customizers only if editing a Page First key
+if (key === 'firstTitle' || key === 'firstSubtitle' || key === 'firstDesc') { 
+paramsPanel.classList.remove('hidden'); 
+const currentStyle = state.firstStyles[key]; document.getElementById('text-editor-font').value = currentStyle.font; document.getElementById('text-editor-size').value = currentStyle.size; updateSizeSliderLabel(currentStyle.size); document.getElementById('text-editor-color').value = currentStyle.color; document.getElementById('text-editor-color-hex').value = 
+currentStyle.color.toUpperCase(); } else { 
+paramsPanel.classList.add('hidden'); } 
+textModal.classList.remove('hidden'); } 
+function updateSizeSliderLabel(val) { document.getElementById('text-editor-size-label').innerText = val + "px"; 
+} 
+function syncColorPicker(hex) {
+if (hex.startsWith('#') && hex.length === 7) { 
+document.getElementById('text-editor-color').value = hex; } 
+} 
+function setFastColor(hex) { document.getElementById('text-editor-color').value = hex; document.getElementById('text-editor-color-hex').value = hex.toUpperCase(); 
+} 
+function closeTextEditor() { document.getElementById('text-editor-modal').classList.add('hidden'); editingKey = null; 
+} 
+function saveTextEditor() { if (!editingKey) return; 
+const updatedText = document.getElementById('text-editor-input').value.trim(); if (updatedText) { 
+state.customTexts[editingKey] = updatedText; localStorage.setItem('bj_custom_texts_2026', JSON.stringify(state.customTexts)); 
+if (editingKey === 'firstTitle' || editingKey === 'firstSubtitle' || editingKey === 'firstDesc') 
+state.firstStyles[editingKey] = {
+font: document.getElementById('text-editor-font').value, color: document.getElementById('text-editor-color').value, size: document.getElementById('text-editor-size').value 
+};
+localStorage.setItem('bj_first_styles_2026', JSON.stringify(state.firstStyles)); applyCustomFirstStyles(); 
+} 
+showToast("Modifications appliquées en direct !", "success"); 
+applyAllTexts(); } 
+closeTextEditor(); } 
+function renderShowroom() {
+const container = document.getElementById('showroom-container'); container.innerHTML = ""; 
+const filtered = state.products.filter(p => {
+if (state.showroomCategory === 'tous') return true; return p.category === state.showroomCategory; 
+}); 
+filtered.forEach(p => {
+const ratingStars = '<i class="fa-solid fa-star text-amber-400"></i> 
+'.repeat(Math.floor(p.rating)) +
+(p.rating % 1 !== 0 ? '<i class="fa-solid fa-star-half-stroke text-amber-400"></i>' : ''); 
+const card = `
+<div class="group flex flex-col justify-between bg-neutral-900 border border-neutral- 
+800 p-4 transition-all duration-300 hover:shadow-2xl relative rounded-sm">
+<span class="absolute top-6 left-6 z-10 bg-amber-400 text-black text-[9px] font- 
+sport font-black px-3 py-1 uppercase tracking-widest rounded-sm shadow-md"> Édition ${p.numberInSeries}/1000 
+</span> 
+<div class="overflow-hidden bg-neutral-950 aspect-[4/5] mb-6 relative"> <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover 
+transition-transform duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/400x500/111/fff?text=${p.name}'"> 
+</div> 
+<div>
+<div class="flex justify-between items-start mb-2"> 
+{ 
+{p.name}</h3> 
+<h3 class="text-sm font-bold tracking-widest uppercase text-white">$ 
+<span class="text-sm font-medium tracking-wide text-amber-400 font-sport">$ </div> 
+<div class="flex items-center space-x-2 text-[10px] mb-3">
+<div class="flex">${ratingStars}</div>
+<span class="text-neutral-400 font-semibold">(${p.rating}/5)</span> 
+</div> 
+<p class="text-xs text-neutral-400 italic font-light mb-4 leading-relaxed"> "${p.comment}" 
+</p> </div> 
+<div class="border-t border-neutral-800 pt-4 flex justify-between items-center text- [10px] tracking-widest uppercase font-bold"> 
+<span class="text-neutral-500">Authenticité Certifiée</span> 
+<button onclick="copyToClipboard('${p.privateSerial || generateFakeSecret(p.category, p.numberInSeries)}')" class="text-white hover:text-amber-400 transition-colors flex items-center space-x-1"> 
+<i class="fa-solid fa-key text-amber-400"></i> <span>Copier Clé</span> </button> 
+</div> </div> 
+`; 
+container.innerHTML += card; }); 
+applyShowroomMedia(); } 
+function filterShowroom(category) { state.showroomCategory = category; document.querySelectorAll('.cat-tab').forEach(tab => { 
+tab.classList.remove('text-white', 'border-b-2', 'border-amber-400'); 
+tab.classList.add('text-neutral-500'); }); 
+const activeTab = document.getElementById(`cat-${category}`); if (activeTab) { 
+activeTab.classList.remove('text-neutral-500'); 
+activeTab.classList.add('text-white', 'border-b-2', 'border-amber-400'); } 
+renderShowroom(); } 
+function copyToClipboard(text) {
+const el = document.createElement('textarea'); el.value = text; document.body.appendChild(el);
+el.select(); 
+{p.price} €</span> 
+document.execCommand('copy');
+document.body.removeChild(el);
+playSuccessSound();
+showToast("Clé de sécurité copiée pour l'authentificateur !", "success"); 
+} 
+function renderTchatFeed() {
+if (state.posts.length === 0) return; 
+// Enforce filters to ensure only items with existing, loaded video URLs are shown const validPosts = state.posts.filter(p => p.videoUrl && p.videoUrl.trim() !== ""); 
+if (validPosts.length === 0) { document.getElementById('featured-post-container').style.display = 'none'; document.getElementById('video-posts-feed').innerHTML = `<p class="text-xs text- 
+neutral-500 italic">Aucun média passion n'a de vidéo chargée actuellement.</p>`; return; 
+} 
+// Highlight the absolute latest video at the top with maximized visual space const latestPost = validPosts[0]; document.getElementById('featured-post-container').style.display = 'flex'; 
+// Set the main theater video
+const featuredVideoPlayer = document.getElementById('tchat-featured-video'); if (featuredVideoPlayer) { 
+featuredVideoPlayer.src = latestPost.videoUrl; 
+featuredVideoPlayer.load(); } 
+document.getElementById('tchat-featured-title').innerText = latestPost.title; document.getElementById('tchat-featured-user').innerText = `Par @${latestPost.user}`; document.getElementById('tchat-featured-likes').innerHTML = ` 
+<i class="fa-solid fa-fire text-amber-500 animate-pulse"></i> ${latestPost.likes} Passionnés 
+`; 
+// Remaining posts rendered below (excluding the newest one which is spotlighted) const remainingFeed = document.getElementById('video-posts-feed');
+if (!remainingFeed) return;
+remainingFeed.innerHTML = ""; 
+const olderPosts = validPosts.slice(1); if (olderPosts.length === 0) { 
+remainingFeed.innerHTML = `<p class="text-xs text-neutral-500 italic">Aucun autre média publié pour l'instant.</p>`; 
+return; } 
+olderPosts.forEach((post) => { const card = ` 
+<div class="bg-neutral-900 border border-neutral-800 rounded-sm shadow-xl overflow-hidden"> 
+<div class="bg-neutral-950 p-4 flex justify-between items-center">
+<span class="text-xs uppercase tracking-widest font-bold text-white">$ 
+{post.title}</span>
+<span class="text-[10px] text-neutral-400 tracking-wider">@${post.user}</span> 
+</div> 
+<div class="aspect-video bg-black relative">
+<video class="w-full h-full object-cover" controls playsinline 
+onerror="handleVideoError(this)">
+<source src="${post.videoUrl}" type="video/mp4"> 
+</video> </div> 
+<div class="p-4 bg-neutral-900 space-y-4">
+<div class="flex justify-between items-center border-b border-neutral-800 pb-3"> 
+<button onclick="likePost('${post.id}')" class="flex items-center space-x-2 text-xs text-white hover:text-amber-400 transition-colors font-bold"> 
+<i class="fa-solid fa-fire text-amber-400 text-sm"></i> 
+<span>${post.likes} Passionnés</span> </button> 
+<span class="text-[9px] text-neutral-500 font-bold uppercase tracking- widest">Contrôle Certifié</span> 
+</div> 
+<div class="space-y-2"> ${post.comments.map(c => ` 
+<div class="text-xs text-neutral-300 bg-neutral-950 p-2.5 rounded border 
+border-neutral-800"> 
+<span class="font-bold text-amber-400 block mb-1 text-[9px] uppercase tracking-wider">@Membre</span> 
+"${c}" </div> 
+`).join("")} </div> 
+<div class="flex space-x-2">
+<input type="text" id="comment-input-${post.id}" placeholder="Ajouter un 
+avis..." class="flex-1 text-xs p-2 bg-neutral-950 border border-neutral-800 text-white outline-none focus:border-amber-400 rounded-sm"> 
+<button onclick="addCommentToPost('${post.id}')" class="px-4 py-2 bg-white text-black text-xs uppercase tracking-widest font-bold hover:bg-amber-400 transition- colors">Envoyer</button> 
+</div> </div> 
+</div> `; 
+remainingFeed.innerHTML += card; }); 
+} 
+function likeFeaturedPost() { if (state.posts.length > 0) { 
+state.posts[0].likes++; playSuccessSound(); renderTchatFeed(); 
+} } 
+function likePost(id) {
+const post = state.posts.find(p => p.id === id); if (post) { 
+post.likes++; playSuccessSound(); renderTchatFeed(); 
+} } 
+function addCommentToPost(id) {
+const input = document.getElementById(`comment-input-${id}`); if (!input || !input.value.trim()) return;
+const post = state.posts.find(p => p.id === id);
+if (post) { 
+post.comments.push(input.value.trim()); input.value = "";
+renderTchatFeed();
+showToast("Avis ajouté avec succès", "success"); 
+} } 
+function addNewPost() {
+const title = document.getElementById('post-title'); const user = document.getElementById('post-user'); 
+if (!title || !user || !title.value.trim() || !user.value.trim()) { showToast("Veuillez remplir le titre et votre pseudo !", "error"); return; 
+} 
+// High performance luxury fallback loop video from Assets 
+const fallbackVideoUrl = 'https://assets.mixkit.co/videos/preview/mixkit-athlete-training-on- a-sunny-day-43403-large.mp4'; 
+const newPost = {
+id: `post_${Date.now()}`, title: title.value.trim(),
+user: user.value.trim(), videoUrl: fallbackVideoUrl, likes: 1,
+comments: [] 
+}; state.posts.unshift(newPost); 
+title.value = "";
+user.value = "";
+renderTchatFeed();
+showToast("Votre publication de performance a été postée !", "success"); 
+} 
+function renderChatHistory() {
+const container = document.getElementById('chat-messages'); if (!container) return;
+container.innerHTML = ""; 
+state.chatMessages.forEach(msg => {
+const isMe = msg.pseudo === document.getElementById('chat-pseudo').value; const bubble = ` 
+<div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+<span class="text-[9px] text-neutral-500 font-bold uppercase tracking-wider mb- 
+1">${msg.pseudo}</span>
+<div class="p-3 max-w-[85%] text-xs rounded-sm border ${ 
+isMe
+? 'bg-white text-black border-white'
+: 'bg-neutral-900 text-white border-neutral-800' 
+}"> ${msg.text} 
+</div> </div> 
+`; 
+container.innerHTML += bubble; }); 
+container.scrollTop = container.scrollHeight; } 
+function sendChatMessage() {
+const textInput = document.getElementById('chat-text');
+const pseudoInput = document.getElementById('chat-pseudo'); 
+if (!textInput || !textInput.value.trim()) return; 
+const msg = {
+id: Date.now(),
+pseudo: pseudoInput.value.trim() || 'Anonyme', text: textInput.value.trim() 
+}; 
+state.chatMessages.push(msg); textInput.value = ""; renderChatHistory(); 
+} 
+function renderAuctions() {
+const container = document.getElementById('bids-container'); if (!container) return;
+container.innerHTML = ""; 
+state.auctions.forEach(auc => { const card = ` 
+<div class="bg-neutral-950 border border-neutral-900 p-5 rounded-sm flex flex-col justify-between hover:shadow-2xl transition-all duration-300"> 
+<div class="flex space-x-4">
+<div class="w-24 h-24 bg-neutral-900 rounded-sm overflow-hidden flex-shrink-0 
+border border-neutral-800">
+<img src="${auc.image}" alt="${auc.name}" class="w-full h-full object- 
+cover"> 
+</div>
+<div class="flex-1"> 
+<span class="text-[9px] bg-white text-black px-2 py-0.5 tracking-widest uppercase font-sport font-black rounded-sm"> 
+{auc.name}</h4> €</p> 
+Pièce #${auc.numberInSeries}/1000 </span> 
+<h4 class="text-sm font-bold tracking-widest uppercase text-white mt-3">$ 
+<p class="text-xs text-neutral-400 mt-1">Mise à prix init.: ${auc.startingPrice} 
+</div> </div> 
+<div class="mt-6 pt-4 border-t border-neutral-900 flex flex-col sm:flex-row justify- between items-start sm:items-center gap-4"> 
+<div>
+<span class="text-[9px] uppercase tracking-widest text-neutral-500 
+block">Dernière Enchère</span>
+<span class="text-lg font-bold text-amber-400 font-sport">${auc.currentBid} 
+€</span> 
+<span class="text-[9px] text-neutral-400 block mt-0.5">Par @${auc.bidder}</span> 
+</div> 
+<div class="flex space-x-2 w-full sm:w-auto">
+<input type="number" id="bid-input-${auc.id}" placeholder="+50€" class="w- 
+20 text-xs p-2 bg-neutral-900 border border-neutral-800 text-white outline-none focus:border- amber-400 rounded-sm text-center font-bold"> 
+<button onclick="placeBid('${auc.id}')" class="px-4 py-2 bg-white text-black text-xs uppercase tracking-widest font-bold font-sport hover:bg-amber-400 hover:text-black transition-all rounded-sm flex-1 sm:flex-none"> 
+Miser </button> 
+</div> </div> 
+</div> `; 
+container.innerHTML += card; }); 
+}
+function placeBid(id) { 
+const auc = state.auctions.find(a => a.id === id);
+const input = document.getElementById(`bid-input-${auc.id}`); if (!input) return;
+const bidValue = parseInt(input.value); 
+if (!bidValue || bidValue <= 0) {
+showToast("Entrez un montant valide.", "error"); return; 
+} 
+auc.currentBid += bidValue;
+auc.bidder = document.getElementById('chat-pseudo').value || 'Anonyme'; input.value = "";
+playSuccessSound();
+renderAuctions();
+showToast("Votre enchère a été validée !", "success"); 
+} 
+function openPostItemModal() { document.getElementById('post-item-modal').classList.remove('hidden'); 
+} 
+function closePostItemModal() { document.getElementById('post-item-modal').classList.add('hidden'); 
+} 
+function createAuction() {
+const name = document.getElementById('auction-item-name').value.trim(); const num = parseInt(document.getElementById('auction-item-num').value); const price = parseInt(document.getElementById('auction-item-price').value); const img = document.getElementById('auction-item-img-select').value; 
+if (!name || isNaN(num) || isNaN(price)) { showToast("Veuillez remplir tous les champs !", "error"); return; 
+} 
+const newAuc = {
+id: `auc_${Date.now()}`, name: name, numberInSeries: num, startingPrice: price, currentBid: price,
+bidder: 'Vendeur Originel', image: img 
+}; 
+state.auctions.push(newAuc);
+closePostItemModal();
+renderAuctions();
+showToast("Votre pièce a été répertoriée avec succès !", "success"); 
+} 
+function generateFakeSecret(category, num) {
+const catCode = category.substring(0, 3).toUpperCase(); const paddedNum = String(num).padStart(3, '0');
+let hash = 0;
+const comb = catCode + paddedNum;
+for (let i = 0; i < comb.length; i++) { 
+hash = (hash << 5) - hash + comb.charCodeAt(i); 
+hash |= 0; } 
+const hex = Math.abs(hash).toString(16).toUpperCase().substring(0, 5); 
+return `BJ-${catCode}-${paddedNum}-SEC${hex}`; } 
+function verifyProductAuthenticity() {
+const category = document.getElementById('auth-category').value;
+const visibleNum = parseInt(document.getElementById('auth-visible-num').value); const secretKey = document.getElementById('auth-secret-num').value.trim(); const resultBox = document.getElementById('auth-result'); 
+resultBox.classList.remove('hidden', 'bg-emerald-950/20', 'border-emerald-500', 'text- emerald-400', 'bg-rose-950/20', 'border-red-500', 'text-red-400'); 
+if (isNaN(visibleNum) || visibleNum < 1 || visibleNum > 1000 || !secretKey) { resultBox.classList.add('bg-rose-950/20', 'border-red-500', 'text-red-400'); resultBox.innerHTML = ` 
+<i class="fa-solid fa-triangle-exclamation text-xl mb-1 block"></i> 
+<span class="text-xs font-bold uppercase tracking-widest block">Format non conforme</span> 
+`; 
+return; } 
+const expected = generateFakeSecret(category, visibleNum); if (secretKey === expected) { 
+resultBox.classList.add('bg-emerald-950/20', 'border-emerald-500', 'text-emerald-400'); resultBox.innerHTML = ` 
+<i class="fa-solid fa-certificate text-xl mb-1 block"></i> 
+<span class="text-xs font-bold uppercase tracking-widest block">Authentique Certifié</span> 
+<span class="text-[9px] block opacity-80 mt-1">Série légitime validée. Signature numérique concordante.</span> 
+`; 
+playSuccessSound(); } else { 
+resultBox.classList.add('bg-rose-950/20', 'border-red-500', 'text-red-400'); resultBox.innerHTML = ` 
+<i class="fa-solid fa-skull-crossbones text-xl mb-1 block"></i> 
+<span class="text-xs font-bold uppercase tracking-widest block">Alerte Contrefaçon</span> 
+<span class="text-[9px] block opacity-80 mt-1">La signature secrète ne correspond pas à nos matrices d'origine.</span> 
+`; } 
+} 
+function openAdminModal() { document.getElementById('admin-modal').classList.remove('hidden'); 
+} 
+function closeAdminModal() { document.getElementById('admin-modal').classList.add('hidden'); document.getElementById('admin-auth-error').classList.add('hidden'); 
+} 
+function verifyAdminPass() {
+const pass = document.getElementById('admin-pass').value; const error = document.getElementById('admin-auth-error'); const authPanel = document.getElementById('admin-auth-panel'); const adminPanel = document.getElementById('admin-panel'); 
+if (pass === 'Denis007') { state.isAdmin = true; playSuccessSound(); 
+document.getElementById('admin-dot').classList.remove('bg-neutral-600'); document.getElementById('admin-dot').classList.add('bg-amber-400', 'animate-pulse'); document.getElementById('master-indicator-label').classList.remove('hidden'); 
+authPanel.classList.add('hidden'); adminPanel.classList.remove('hidden'); 
+applyAllTexts();
+applyCustomFirstStyles();
+showToast("Compte Master Certifié", "success"); 
+} else { error.classList.remove('hidden'); 
+} } 
+function deactivateMasterMode() { state.isAdmin = false; playLaserSound(); 
+document.getElementById('admin-dot').className = 'w-2.5 h-2.5 rounded-full bg-neutral- 600 group-hover:bg-amber-400 transition-colors duration-300'; 
+document.getElementById('master-indicator-label').classList.add('hidden'); 
+document.getElementById('admin-panel').classList.add('hidden'); document.getElementById('admin-auth-panel').classList.remove('hidden'); document.getElementById('admin-pass').value = ""; 
+closeAdminModal(); applyAllTexts(); 
+applyCustomFirstStyles(); 
+showToast("Mode Master désactivé", "success"); } 
+function saveAdminChanges() { if (!state.isAdmin) return; 
+const name = document.getElementById('new-item-name').value.trim();
+const cat = document.getElementById('new-item-cat').value;
+const price = parseInt(document.getElementById('new-item-price').value); const visible = parseInt(document.getElementById('new-item-visible').value); const comment = document.getElementById('new-item-comment').value.trim(); const localImgInput = document.getElementById('new-item-img-file'); 
+if (name && !isNaN(price) && !isNaN(visible)) {
+let imgURL = 'https://images.unsplash.com/photo-1542291026-7eec264c27ff? 
+auto=format&fit=crop&q=80&w=400'; 
+if (localImgInput.files && localImgInput.files[0]) {
+imgURL = URL.createObjectURL(localImgInput.files[0]); 
+} 
+const secret = generateFakeSecret(cat, visible); const newItem = { 
+id: `p_${Date.now()}`, category: cat,
+name: name,
+price: price, 
+rating: 5.0,
+comment: comment || 'Approbation de l\'atelier Master.', image: imgURL,
+numberInSeries: visible,
+privateSerial: secret 
+}; 
+state.products.unshift(newItem); 
+document.getElementById('new-item-name').value = ""; document.getElementById('new-item-price').value = ""; document.getElementById('new-item-visible').value = ""; document.getElementById('new-item-comment').value = ""; localImgInput.value = ""; 
+} 
+playSuccessSound();
+closeAdminModal();
+renderShowroom();
+showToast("Modifications de l'atelier enregistrées !", "success"); 
+} 
+// Recovers persisted media raw ArrayBuffers from local client machine on startup async function loadPersistedMedia() { 
+try {
+// 1. Recover First Page Background Media (Video/Image) const firstMedia = await getMediaFromDB('first_media'); if (firstMedia && firstMedia.arrayBuffer) { 
+const blob = new Blob([firstMedia.arrayBuffer], { type: firstMedia.type });
+const objectURL = URL.createObjectURL(blob);
+state.media.first = { type: firstMedia.type.startsWith('video/') ? 'video' : 'image', url: 
+objectURL }; applyFirstPageMedia(); 
+console.info("Recovered and reconstructed First media from native client storage."); } 
+// 2. Recover Showroom Background Media
+const showroomMedia = await getMediaFromDB('showroom_media'); if (showroomMedia && showroomMedia.arrayBuffer) { 
+const blob = new Blob([showroomMedia.arrayBuffer], { type: showroomMedia.type }); 
+const objectURL = URL.createObjectURL(blob); 
+state.media.showroom = { type: showroomMedia.type.startsWith('video/') ? 'video' : 'image', url: objectURL }; 
+applyShowroomMedia(); 
+console.info("Recovered and reconstructed Showroom media from native client storage."); 
+} 
+// 3. Recover Latest Tchat Video Post
+const tchatMedia = await getMediaFromDB('tchat_latest_post'); if (tchatMedia && tchatMedia.arrayBuffer) { 
+const blob = new Blob([tchatMedia.arrayBuffer], { type: tchatMedia.type }); const objectURL = URL.createObjectURL(blob);
+const restoredPost = { 
+id: `post_restored_${Date.now()}`,
+title: tchatMedia.title || "Performance d'Exception",
+user: tchatMedia.user || "Abonné_Master",
+videoUrl: objectURL,
+likes: 242,
+comments: ["Dernière performance restaurée depuis le stockage physique de votre 
+appareil."]
+}; 
+state.posts.unshift(restoredPost); 
+console.info("Recovered and reconstructed latest Tchat community post."); } 
+} catch (e) {
+console.warn("Storage restoration empty or indexedDB blocked:", e); 
+} } 
+// Initialize App once document is fully loaded window.onload = async function() { 
+await loadPersistedMedia(); applyAllTexts(); applyFirstPageMedia(); 
+applyShowroomMedia(); 
+applyCustomFirstStyles(); } 
+</script> </body> 
+</html> 
+
